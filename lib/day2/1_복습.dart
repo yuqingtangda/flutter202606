@@ -16,17 +16,82 @@ class MyApp extends StatelessWidget {
       ),
       home: Scaffold(
         appBar: AppBar(
-          title: Text("타이틀!"),
+          title: Text("타이틀!",
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              color: Colors.blue,
+              letterSpacing: 2,
+              decoration: TextDecoration.underline,
+              decorationColor: Colors.red,
+              decorationStyle: TextDecorationStyle.dashed,
+            ),
+          ),
           actions: [
             IconButton(onPressed: (){}, icon: Icon(Icons.settings)),
             IconButton(onPressed: (){}, icon: Icon(Icons.home)),
           ],
         ),
         drawer: Drawer(),
-        body: Container(),
+        body: Center(
+          child: Row(
+            children: [
+              ElevatedButton(
+                  onPressed: (){
+                    print("버튼 클릭!");
+                  },
+                  child: Text("선택!"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.lightBlueAccent,
+                    foregroundColor: Colors.pinkAccent,
+                    shadowColor: Colors.black,
+                    elevation: 10,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.zero
+                    ),
+                    side: BorderSide(
+                      color: Color(0xFFDCCC35),
+                      width: 1
+                    )
+                  ),
+              ),
+              MyButton(text : Text("안녕?")),
+              MyButton(text : Text("ㅋㅋ")),
+              MyButton(text : Text("Hello")),
+              MyButton(text : Text("Flutter"))
+            ],
+          ),
+        ),
         bottomNavigationBar: BottomAppBar(),
-
       ),
     );
   }
 }
+
+class MyButton extends StatelessWidget {
+  final Text text;
+  const MyButton({super.key, required Text this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: (){
+        print("버튼 클릭!");
+      },
+      child: text,
+      style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.lightBlueAccent,
+          foregroundColor: Colors.pinkAccent,
+          shadowColor: Colors.black,
+          elevation: 10,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero
+          ),
+          side: BorderSide(
+              color: Color(0xFFDCCC35),
+              width: 1
+          )
+      ),
+    );
+  }
+}
+
