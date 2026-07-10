@@ -1,24 +1,10 @@
 import 'package:flutter/material.dart';
-import 'MemoDB.dart';
-import 'List.dart';
 
 class EditScreen extends StatefulWidget {
-  final int id;
-  const EditScreen({super.key, required this.id});
+  const EditScreen({super.key});
 
   @override
   State<EditScreen> createState() => _EditScreenState();
-  TextEditingController titleCtrl = TextEditingController();
-  TextEditingController contentCtrl = TextEditingController();
-
-  Future<void> _selectMemo() async{
-  var list = await DB.selectMemo(widget.id);
-  var user = list.first; // list[0]
-  setState(() {
-  titleCtrl.text = item["title"];
-  contentCtrl.text = item["content"];
-  _selectMemo();
-});
 }
 
 class _EditScreenState extends State<EditScreen> {

@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'List.dart';
-import 'MemoDB.dart';
 
 class AddScreen extends StatefulWidget {
   const AddScreen({super.key});
@@ -37,7 +35,7 @@ class _AddScreenState extends State<AddScreen> {
               color: Colors.white.withOpacity(0.95),
               borderRadius: BorderRadius.circular(24),
               boxShadow: [
-                BoxShadow(flutterfire configure --project=flutter-yq
+                BoxShadow(
                   color: Colors.black.withOpacity(0.1),
                   blurRadius: 20,
                   offset: Offset(0, 10),
@@ -131,27 +129,20 @@ class _AddScreenState extends State<AddScreen> {
                 SizedBox(height: 28),
 
                 /// 저장 버튼
-                ElevatedButton(
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: Colors.blue,
-                      borderRadius: BorderRadius.circular(16),
+                Container(
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: Colors.blue,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    '저장하기',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
                     ),
-                    alignment: Alignment.center,
-                    onPressed: () async{
-                      String title = title.text;
-                      String content = content.text ?? 0;
-                      await DB.insertMemo(title, content);
-
-                      title.clear();
-                      content.clear();
-                    },
-                    child: Text('저장하기',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                )
                   ),
                 ),
               ],

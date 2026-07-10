@@ -37,14 +37,14 @@ class MyApp extends StatelessWidget {
 
 
 
-      // await fs.collection("users").add({
-      //   "name" : "김철수",
-      //   "age" : 20,
-      //   "cdate" : Timestamp.now()
-      // });
+       await fs.collection("users").add({
+        "name" : "김철수",
+         "age" : 35,
+         "cdate" : Timestamp.now()
+       });
 
       // 문서 ID 직접 넣는 경우
-      // await fs.collection("users").doc("abcd").set(user);
+       await fs.collection("users").doc("abcd").set(user);
     }
 
     Future<void> getUserList() async {
@@ -52,10 +52,28 @@ class MyApp extends StatelessWidget {
       final snapshot =
         await fs.collection("users")
                 // .where("age", isGreaterThan: 20) // age > 20
-                .where("age", isGreaterThanOrEqualTo:  25) // age > 25
+                .where("age", isGreaterThanOrEqualTo:  25) // // age가 25 이상인 것만
                 .orderBy("age", descending: true)
                 .get();
+      // snapshot.docs
+      for(var doc in snapshot.docs){
+        Map<String, dynamic> user = doc.data();
+        print("문서 Id : ${doc.id}, 이름 : ${user["name"]}, 나이 : ${user["age"]}");
+      }
     }
+
+    Future<void> updateUser() async{
+      fs.collection("users").doc("G1r7E8TosSF77e5jSjXk").update({
+        "name" : "박영희",
+        "age" : 25
+      });
+    }
+
+    Future<void> deleteUser() async{
+      fs.collection("users").doc("G1r7E8TosSF77e5jSjXk").delete();
+    }
+
+
 
     return MaterialApp(
       home: Scaffold(
@@ -66,7 +84,19 @@ class MyApp extends StatelessWidget {
               ElevatedButton(
                   onPressed: addUser, 
                   child: Text("추가!")
-              )
+              ),
+              ElevatedButton(
+                  onPressed: getUserList,
+                  child: Text("읽기!")
+              ),
+              ElevatedButton(
+                  onPressed: updateUser,
+                  child: Text("수정!")
+              ),
+              ElevatedButton(
+                   onPressed: deleteUser,
+                  child: Text("삭제!")
+               )
             ],
           ),),
       ),

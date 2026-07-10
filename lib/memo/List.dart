@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'Edit.dart';
-import 'MemoDB.dart';
 
 class ListScreen extends StatefulWidget {
   const ListScreen({super.key});
@@ -10,21 +9,24 @@ class ListScreen extends StatefulWidget {
 }
 
 class _ListScreenState extends State<ListScreen> {
-  List<Map<String, dynamic>> list = [];
-
-  Future<void> _selectMemoList() async{
-    var tempList = await DB.selectMemoList();
-    setState(() {
-      list = tempList;
-    });
-  }
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    _selectMemoList();
-  }
+  // 샘플 데이터
+  final List<Map<String, dynamic>> list = const [
+    {
+      'title': 'Flutter 공부',
+      'content': 'UI 구성 연습하기',
+      'date': '2025-05-10',
+    },
+    {
+      'title': '메모 앱 아이디어',
+      'content': '디자인 먼저 만들고 기능은 나중에 추가',
+      'date': '2025-06-11',
+    },
+    {
+      'title': '할 일 목록',
+      'content': '운동하기, 코드 정리하기, 독서하기',
+      'date': '2025-06-12',
+    },
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -130,44 +132,20 @@ class _ListScreenState extends State<ListScreen> {
                                     Navigator.push(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) => EditScreen(id: item["id"]),
+                                          builder: (context) => EditScreen(),
                                         )
                                     );
                                   },
                                 ),
                                 IconButton(
-                                  onPressed: (){
-                                    showDialog(
-                                      context: context,
-                                      builder: (context) {
-                                        return AlertDialog(
-                                          title: Text("삭제"),
-                                          content: Text("정말 삭제하십니까?"),
-                                          actions: [
-                                            TextButton(
-                                                onPressed: () async{
-                                                  await DB.deleteMemo(item["id"]);
-                                                  Navigator.of(context).pop();
-                                                  _selectMemoList();
-                                                },
-                                                child: Text("삭제")
-                                            ),
-                                            TextButton(
-                                                onPressed: (){
-                                                  Navigator.of(context).pop();
-                                                },
-                                                child: Text("취소")
-                                            )
-                                          ],
-                                        );
-                                      },
-                                    );
-                                  },
                                   icon: Icon(
                                     Icons.delete,
                                     size: 20,
                                     color: Colors.red,
                                   ),
+                                  onPressed: () {
+                                    // 삭제 기능 연결 예정
+                                  },
                                 ),
                               ],
                             ),
